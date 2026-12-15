@@ -110,7 +110,7 @@ PUKEY_GODDESS_SHOT_TRICK/Content/Paks/PUKEY_GODDESS_SHOT_TRICK-Windows.ucas
 README.txt
 ```
 
-On the other PC: close the game, extract the zip into the folder that contains the
+On installation: close the game, extract the zip into the folder that contains the
 game's `.exe`, allow it to overwrite, and start the game directly.
 
 The zip is large (about the size of the game container, ~370 MB) because this game
