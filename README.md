@@ -197,6 +197,9 @@ Environment variables: `DGR_PAKS`, `DGR_OUT`, `DGR_USMAP`, `DGR_TEXCONV`.
   not always change what you see.
 - The tool never talks to Steam and never modifies anything except the container
   folder you configure.
+- The build prints `NU1902`/`NU1903` advisories for `SixLabors.ImageSharp` 3.1.12, which
+  `CUE4Parse-Conversion` pulls in. The patched 3.2+ line needs a paid Six Labors license,
+  so it is not referenced here. Only image files you explicitly open are decoded.
 
 ## License
 

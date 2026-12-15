@@ -72,6 +72,7 @@ public sealed class MainForm : Form
         {
             try { _mainSplit.SplitterDistance = 330; } catch { }
             LoadLibrary();
+            FirstRunSetup();
         };
     }
 
@@ -287,6 +288,19 @@ public sealed class MainForm : Form
         _statusLabel.Text = "library refreshed";
     }
 
+    /// <summary>First start on a fresh install: nothing configured yet.</summary>
+    private void FirstRunSetup()
+    {
+        if (!string.IsNullOrWhiteSpace(_cfg.PaksDir)) return;
+
+        var res = MessageBox.Show(this,
+            "DGR ModKit has no game configured yet.\n\n" +
+            "Click OK and pick the folder that contains the game's .exe.\n" +
+            "The game exe and Paks folder are then filled in automatically.",
+            "Welcome", MessageBoxButtons.OKCancel, MessageBoxIcon.Information);
+        if (res == DialogResult.OK) OpenOptions();
+    }
+
     private void OpenOptions()
     {
         // a modal dialog can end up behind an always-on-top owner, so normalize first
@@ -359,15 +373,17 @@ public sealed class MainForm : Form
 
     private void LoadLibrary()
     {
-        if (!Directory.Exists(_cfg.LibraryRoot))
+        var root = _cfg.LibraryRoot;
+        if (string.IsNullOrWhiteSpace(root)) root = Settings.DefaultLibraryRoot;
+        if (!Directory.Exists(root) &&
+            !string.Equals(root, Settings.DefaultLibraryRoot, StringComparison.OrdinalIgnoreCase))
         {
-            MessageBox.Show(this, $"Library folder not found:\n{_cfg.LibraryRoot}\n\nPick it with the Library... button.",
+            MessageBox.Show(this, $"Library folder not found:\n{root}\n\nPick it with the Library... button.",
                 "DGR ModKit", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            _lib = new Library(Directory.CreateDirectory(_cfg.LibraryRoot).FullName);
         }
-        else _lib = new Library(_cfg.LibraryRoot);
+        _lib = new Library(Directory.CreateDirectory(root).FullName);
 
-        if (!_lib.HasBaseline)
+        if (!_lib.HasBaseline && _lib.AllPngs().Any())
         {
             if (MessageBox.Show(this,
                     "No baseline found for this library.\n\nAll textures currently on disk will be recorded as VANILLA (unchanged). " +

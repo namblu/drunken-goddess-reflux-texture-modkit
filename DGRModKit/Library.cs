@@ -4,12 +4,21 @@ namespace DGRModKit;
 
 internal sealed class Settings
 {
-    public string LibraryRoot { get; set; } =
+    public static string DefaultLibraryRoot =>
         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), "DGRModKit", "library");
+
+    public string LibraryRoot { get; set; } = DefaultLibraryRoot;
 
     public string PaksDir { get; set; } = "";
     public string GameExe { get; set; } = "";
-    public string ToolExe { get; set; } = "";
+    public string ToolExe { get; set; } = DefaultTool();
+
+    /// <summary>DGRTex ships next to this app; use it when the setting is untouched.</summary>
+    private static string DefaultTool()
+    {
+        var local = System.IO.Path.Combine(AppContext.BaseDirectory, "DGRTex.exe");
+        return File.Exists(local) ? local : "";
+    }
 
     /// <summary>Program used by "Open in editor". Empty = Windows default app.</summary>
     public string EditorExe { get; set; } = "";

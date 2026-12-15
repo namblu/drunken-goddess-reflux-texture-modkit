@@ -9,6 +9,9 @@
     <AssemblyName>DGRModKit</AssemblyName>
     <RootNamespace>DGRModKit</RootNamespace>
     <ApplicationHighDpiMode>SystemAware</ApplicationHighDpiMode>
+    <Version>1.0.0</Version>
+    <Product>DGR ModKit</Product>
+    <AssemblyTitle>DGR ModKit</AssemblyTitle>
   </PropertyGroup>
 
 </Project>
