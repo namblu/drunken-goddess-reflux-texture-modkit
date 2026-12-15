@@ -1,0 +1,34 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+*.user
+*.suo
+.vs/
+.vscode/
+
+# Local game data / runtime artifacts - never commit these
+*.ucas
+*.utoc
+*.pak
+*.bak
+*.dmp
+*.usmap
+*.log
+pakstore.json
+_baseline.json
+_vanilla/
+exports/
+
+# Binaries users must provide themselves
+tools/
+*.dll
+*.exe
+
+# Images (game art, screenshots)
+*.png
+*.jpg
+*.jpeg
+
+# OS noise
+Thumbs.db
+desktop.ini
